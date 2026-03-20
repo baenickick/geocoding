@@ -428,4 +428,4 @@ with st.expander("📖 사용 방법"):
     """)
 
 st.markdown("---")
-st.markdown("by 배서현 baenickick ʢᴗ.ᴗʡ | Powered by Kakao API, Streamlit & Folium")
+st.markdown("by 배서현 baey0108@gmail.com ʢᴗ.ᴗʡ | Powered by Kakao API, Streamlit & Folium")
