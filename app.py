@@ -57,16 +57,26 @@ def get_kakao_key():
     return os.environ.get("KAKAO_API_KEY", "")
 
 
-KAKAO_API_KEY = get_kakao_key()
+KAKAO_API_KEY = str(get_kakao_key()).strip()
 
-if not KAKAO_API_KEY:
-    st.error("🔑 카카오 API 키가 설정되지 않았습니다.")
-    st.write("Streamlit Cloud의 Settings → Secrets에 아래 내용을 입력하세요.")
-    st.code(
-        'KAKAO_API_KEY = "발급받은_카카오_REST_API_키"',
-        language="toml"
-    )
-    st.stop()
+if st.button("🔧 API 연결 테스트"):
+    try:
+        r = requests.get(
+            "https://dapi.kakao.com/v2/local/search/address.json",
+            headers={
+                "Authorization": f"KakaoAK {KAKAO_API_KEY}"
+            },
+            params={
+                "query": "서울특별시 중구 세종대로 110"
+            },
+            timeout=10
+        )
+
+        st.write("HTTP 상태 코드:", r.status_code)
+        st.json(r.json())
+
+    except Exception as e:
+        st.error(str(e))
 
 
 # ────────────────── 3. 세션 상태 ──────────────────
